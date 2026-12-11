@@ -1,9 +1,9 @@
-FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
 
 # Docker client to manage the recorder containers through the mounted docker socket.
 # The static binary is copied from the official image, so that it does not depend on the packages of the base image
 # (e.g. the docker.io package of Debian bookworm is too old for current docker daemons).
-COPY --from=docker:29-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25 /usr/local/bin/docker /usr/local/bin/docker
+COPY --from=docker:29-cli@sha256:eade43d42d61395f3378ab33afb671f8f31cdc1429a525341911346348173c35 /usr/local/bin/docker /usr/local/bin/docker
 
 WORKDIR /app
 
