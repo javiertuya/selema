@@ -30,12 +30,14 @@ jobs:
     #if: ${{ false }}  # disable for now
     steps:
       - uses: actions/checkout@v7
+      # cache-dependency-path keeps this maven cache apart from test.yml, which needs more dependencies
       - if: ${{ matrix.platform=='java' }}
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '17'
           cache: 'maven'
+          cache-dependency-path: 'samples/**/pom.xml'
       - if: ${{ matrix.platform=='net' }}
         uses: actions/setup-dotnet@v6.1.0
         with:
