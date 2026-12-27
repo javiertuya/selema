@@ -48,18 +48,22 @@ jobs:
       # to have the same images in the environment of all steps
       - name: Load docker-selenium image versions
         run: grep -E '^[A-Z_]+=' ../video-controller/selenium-images.env | tee -a $GITHUB_ENV
+      # cache-dependency-path keeps this maven cache apart from samples.yml: the default key
+      # (hash of all pom.xml) is shared, and the lighter samples job saves an incomplete cache first
       - if: ${{ matrix.platform=='java' && matrix.version=='base' }}
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '17'
           cache: 'maven'
+          cache-dependency-path: 'java/pom.xml'
       - if: ${{ matrix.platform=='java' && matrix.version=='jdk11' }}
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '11'
           cache: 'maven'
+          cache-dependency-path: 'java/pom.xml'
       - if: ${{ matrix.platform=='net' }}
         uses: actions/setup-dotnet@v6.1.0
         with:
