@@ -60,7 +60,7 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <!-- Selema must stay on NUnit v3 to be compatible with netstandard2.0 -->
-    <PackageReference Include="NUnit" Version="3.14.0" >
+    <PackageReference Include="NUnit" Version="5.1.0" >
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Selenium.WebDriver" Version="4.55.0" >
